@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 Sistema Nacional de Alerta Temprana - Deserción Universitaria Ecuador</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; }
+        .hero { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+        .card { transition: all 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <header class="hero text-white py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-4xl font-bold mb-2">Sistema de Alerta Temprana de Deserción</h1>
+            <p class="text-xl opacity-90">4 Universidades Ecuatorianas • UPS • Yachay Tech • UTN • PUCE</p>
+            <p class="mt-2 text-sm opacity-75">Precisión del modelo XGBoost: <strong>89.8%</strong></p>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+
+        <!-- Estadísticas Generales -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+            <div class="bg-white rounded-2xl p-6 shadow card">
+                <h3 class="text-gray-500 text-sm">Estudiantes Totales</h3>
+                <p class="text-4xl font-bold text-blue-700 mt-2">12,450</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow card">
+                <h3 class="text-gray-500 text-sm">En Riesgo Actual</h3>
+                <p class="text-4xl font-bold text-orange-600 mt-2">1,247</p>
+                <p class="text-sm text-orange-500">10.0% del total</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow card">
+                <h3 class="text-gray-500 text-sm">Precisión del Modelo</h3>
+                <p class="text-4xl font-bold text-green-600 mt-2">89.8%</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow card">
+                <h3 class="text-gray-500 text-sm">Recall</h3>
+                <p class="text-4xl font-bold text-purple-600 mt-2">81.4%</p>
+            </div>
+        </div>
+
+        <!-- Por Universidad -->
+        <h2 class="text-2xl font-bold mb-6 text-gray-800">📍 Estado por Universidad</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl p-6 shadow card">
+                <h3 class="font-semibold text-lg">UPS Guayaquil</h3>
+                <p class="text-3xl font-bold text-blue-600 mt-3">18.7%</p>
+                <p class="text-sm text-gray-500">342 estudiantes en alerta</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow card">
+                <h3 class="font-semibold text-lg">Yachay Tech</h3>
+                <p class="text-3xl font-bold text-emerald-600 mt-3">12.3%</p>
+                <p class="text-sm text-gray-500">189 estudiantes en alerta</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow card">
+                <h3 class="font-semibold text-lg">UTN Ibarra</h3>
+                <p class="text-3xl font-bold text-orange-600 mt-3">23.4%</p>
+                <p class="text-sm text-gray-500">456 estudiantes en alerta</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow card">
+                <h3 class="font-semibold text-lg">PUCE Quito</h3>
+                <p class="text-3xl font-bold text-purple-600 mt-3">15.9%</p>
+                <p class="text-sm text-gray-500">260 estudiantes en alerta</p>
+            </div>
+        </div>
+
+        <!-- Factores clave -->
+        <div class="mt-12 bg-white rounded-2xl p-8 shadow">
+            <h2 class="text-2xl font-bold mb-6">🔍 Factores más influyentes (SHAP)</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <div class="text-4xl mb-2">📉</div>
+                    <p class="font-semibold">GPA Acumulado</p>
+                    <p class="text-sm text-red-600">Mayor impacto</p>
+                </div>
+                <div>
+                    <div class="text-4xl mb-2">📚</div>
+                    <p class="font-semibold">Materias Reprobadas</p>
+                </div>
+                <div>
+                    <div class="text-4xl mb-2">💰</div>
+                    <p class="font-semibold">Dificultad de Pago</p>
+                </div>
+                <div>
+                    <div class="text-4xl mb-2">📍</div>
+                    <p class="font-semibold">Semestre Actual</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12 text-gray-500 text-sm">
+            Sistema desarrollado como propuesta para la detección temprana de deserción en universidades ecuatorianas<br>
+            <strong>Modelo XGBoost • Datos simulados para fines académicos</strong>
+        </div>
+    </div>
+</body>
+</html>
