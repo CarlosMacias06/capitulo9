@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingDown, TrendingUp, BookOpen, Calculator, Calendar, Trash2 } from 'lucide-react';
+import { TrendingDown, TrendingUp, BookOpen, Calculator, Calendar, Trash2, AlertTriangle } from 'lucide-react';
 
 const Dashboard = ({ universities, newUniversity, onDelete }) => {
   const totalEvaluated = universities.reduce((sum, uni) => sum + uni.evaluated, 0);
@@ -14,6 +14,14 @@ const Dashboard = ({ universities, newUniversity, onDelete }) => {
     { title: "Dificultad de Pago", icon: <Calculator className="w-8 h-8 text-emerald-500" />, val: (newUniversity.risk_rate * 0.18).toFixed(1), color: "text-emerald-600", bg: "bg-emerald-50" },
     { title: "Semestre Actual", icon: <Calendar className="w-8 h-8 text-blue-500" />, val: (newUniversity.risk_rate * 0.12).toFixed(1), color: "text-blue-600", bg: "bg-blue-50" }
   ] : [];
+
+  const getRiskLevel = (rate) => {
+    if (rate < 15) return { label: 'Baja', color: 'text-emerald-600', bg: 'bg-emerald-50', iconColor: 'text-emerald-500' };
+    if (rate < 30) return { label: 'Media', color: 'text-amber-600', bg: 'bg-amber-50', iconColor: 'text-amber-500' };
+    return { label: 'Alta', color: 'text-rose-600', bg: 'bg-rose-50', iconColor: 'text-rose-500' };
+  };
+
+  const riskLevel = newUniversity ? getRiskLevel(newUniversity.risk_rate) : null;
 
   return (
     <div className="space-y-8">
@@ -136,24 +144,35 @@ const Dashboard = ({ universities, newUniversity, onDelete }) => {
           </p>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           {newUniversity ? (
-            shapFactors.map((factor, idx) => (
-              <div key={idx} className={`${factor.bg} rounded-xl p-6 border border-white flex flex-col items-center text-center transition-transform hover:scale-105`}>
-                <div className="mb-4 bg-white p-3 rounded-full shadow-sm">
-                  {factor.icon}
+            <>
+              {shapFactors.map((factor, idx) => (
+                <div key={idx} className={`${factor.bg} rounded-xl p-6 border border-white flex flex-col items-center text-center transition-transform hover:scale-105`}>
+                  <div className="mb-4 bg-white p-3 rounded-full shadow-sm">
+                    {factor.icon}
+                  </div>
+                  <h3 className="font-medium text-slate-800 mb-1">{factor.title}</h3>
+                  <p className={`text-3xl font-bold ${factor.color} mt-2`}>{factor.val}%</p>
+                  <p className="text-xs text-slate-500 mt-1 uppercase tracking-wider font-semibold">de contribución</p>
                 </div>
-                <h3 className="font-medium text-slate-800 mb-1">{factor.title}</h3>
-                <p className={`text-3xl font-bold ${factor.color} mt-2`}>{factor.val}%</p>
-                <p className="text-xs text-slate-500 mt-1 uppercase tracking-wider font-semibold">de contribución</p>
+              ))}
+              <div className={`${riskLevel.bg} rounded-xl p-6 border border-white flex flex-col items-center text-center transition-transform hover:scale-105 ring-2 ring-slate-100 shadow-sm`}>
+                <div className="mb-4 bg-white p-3 rounded-full shadow-sm">
+                  <AlertTriangle className={`w-8 h-8 ${riskLevel.iconColor}`} />
+                </div>
+                <h3 className="font-medium text-slate-800 mb-1 leading-tight">Inserción para Retiro</h3>
+                <p className={`text-3xl font-bold ${riskLevel.color} mt-2`}>{riskLevel.label}</p>
+                <p className="text-xs text-slate-500 mt-1 uppercase tracking-wider font-semibold">Nivel de Riesgo</p>
               </div>
-            ))
+            </>
           ) : (
             <>
               <FactorPlaceholder icon={<TrendingDown className="w-8 h-8 text-rose-400" />} title="GPA Acumulado" />
               <FactorPlaceholder icon={<BookOpen className="w-8 h-8 text-amber-400" />} title="Materias Reprobadas" />
               <FactorPlaceholder icon={<Calculator className="w-8 h-8 text-emerald-400" />} title="Dificultad de Pago" />
               <FactorPlaceholder icon={<Calendar className="w-8 h-8 text-blue-400" />} title="Semestre Actual" />
+              <FactorPlaceholder icon={<AlertTriangle className="w-8 h-8 text-slate-300" />} title="Inserción para Retiro" />
             </>
           )}
         </div>
